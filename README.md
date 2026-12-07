@@ -14,7 +14,7 @@ The project's namespace is `enclib` (see `sfdx-project.json`), API version 68.0.
 
 The two modals are the same in every other respect (same `@api color` input, same CSS), so any difference in behavior comes from the complex expression.
 
-The launcher loads each modal with a dynamic `import()` when its button is clicked, not with a static import. That way a broken `expressionModal` can't stop the launcher from loading, and the failure only appears when its button is clicked. This needs the `lightning__dynamicComponent` capability, set in the launcher's `js-meta.xml`.
+The launcher loads each modal with a dynamic `import()` when its button is clicked, not with a static import. That way a broken `expressionModal` can't stop the launcher from loading, and the failure only appears when its button is clicked. This needs the `lightning__dynamicComponent` capability, set in the launcher's `js-meta.xml`. Packaging doesn't rewrite `c/` inside `import()` strings, so the launcher checks its own tag name (`c-…` unpackaged, `enclib-…` in the installed package) and imports `c/…` or `enclib/…` to match.
 
 If opening a modal throws, the launcher shows the error in red on the page and logs it to the browser console.
 
