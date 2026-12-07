@@ -3,6 +3,9 @@
     <apiVersion>68.0</apiVersion>
     <isExposed>true</isExposed>
     <masterLabel>Template Expression PoC</masterLabel>
+    <capabilities>
+        <capability>lightning__dynamicComponent</capability>
+    </capabilities>
     <targets>
         <target>lightning__Tab</target>
         <target>lightning__AppPage</target>

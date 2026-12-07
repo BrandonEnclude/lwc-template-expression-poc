@@ -1,6 +1,8 @@
 import { LightningElement } from 'lwc';
-import GetterModal from 'c/getterModal';
-import ExpressionModal from 'c/expressionModal';
+
+// The modals are loaded with dynamic import() on click, not static imports.
+// A static import would load c/expressionModal along with this launcher, so a
+// broken expressionModal would stop the launcher itself from rendering.
 
 export default class ExpressionPocLauncher extends LightningElement {
     color = 'blue';
@@ -45,16 +47,18 @@ export default class ExpressionPocLauncher extends LightningElement {
     }
 
     openGetterModal() {
-        this.openModal(GetterModal, 'Getter modal');
+        // Literal specifiers keep the imports statically analyzable.
+        this.openModal(() => import('c/getterModal'), 'Getter modal');
     }
 
     openExpressionModal() {
-        this.openModal(ExpressionModal, 'Complex expression modal');
+        this.openModal(() => import('c/expressionModal'), 'Complex expression modal');
     }
 
-    async openModal(ModalComponent, label) {
+    async openModal(loadModal, label) {
         this.errorMessage = undefined;
         try {
+            const { default: ModalComponent } = await loadModal();
             await ModalComponent.open({
                 size: 'small',
                 label,
