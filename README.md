@@ -4,7 +4,7 @@ A component that uses a complex template expression works when deployed unpackag
 
 ## Steps to reproduce
 
-1. Install the managed package in an org with Lightning Web Security enabled.
+1. Install the managed package in an org with Lightning Web Security enabled: `https://login.salesforce.com/packaging/installPackage.apexp?p0=04tIV000000M0vpYAC`
 2. Open the **LWC Expressions Bug PoC** app, then the **Template Expression PoC** tab.
 3. Click **Open getter modal**. The modal opens in the chosen color.
 4. Click **Open expression modal**. It fails to load because the server can't compile it:
