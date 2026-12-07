@@ -1,12 +1,12 @@
 import { LightningElement } from 'lwc';
+import ErrorModal from 'c/errorModal';
 
-// The modals are loaded with dynamic import() on click, not static imports.
-// A static import would load c/expressionModal along with this launcher, so a
-// broken expressionModal would stop the launcher itself from rendering.
+// The modals are loaded with import() when their button is clicked, not with static
+// imports. A static import would load expressionModal with this page, so a broken
+// expressionModal would crash the whole page on load.
 
 export default class ExpressionPocLauncher extends LightningElement {
     color = 'blue';
-    errorMessage;
 
     colorOptions = [
         { label: 'Blue', value: 'blue' },
@@ -63,24 +63,34 @@ export default class ExpressionPocLauncher extends LightningElement {
     openExpressionModal() {
         this.openModal(
             () => (this.isPackaged ? import('enclib/expressionModal') : import('c/expressionModal')),
-            'Complex expression modal'
+            'Complex expression modal',
+            OBSERVED_EXPRESSION_COMPILE_ERROR
         );
     }
 
-    async openModal(loadModal, label) {
-        this.errorMessage = undefined;
+    async openModal(loadModal, label, knownCompileError) {
         try {
             const { default: ModalComponent } = await loadModal();
-            await ModalComponent.open({
-                size: 'small',
-                label,
-                color: this.color
-            });
+            await ModalComponent.open({ size: 'small', label, color: this.color });
         } catch (error) {
-            // Show the failure in the page too, so it's visible without opening the console.
             // eslint-disable-next-line no-console
-            console.error(`${label} failed`, error);
-            this.errorMessage = `${label} failed: ${error?.message ?? error}`;
+            console.error(error);
+            ErrorModal.open({
+                size: 'medium',
+                label: `${label} failed`,
+                errorMessage: error?.message ?? String(error),
+                compileError: knownCompileError
+            });
         }
     }
 }
+
+// The browser only receives 'Definition for module ... was not found'. The real cause is
+// in the server's response for the component definition, which this component can't read.
+// This is a copy of that response's message, captured from the Network tab in the
+// installed (enclib) org.
+const OBSERVED_EXPRESSION_COMPILE_ERROR =
+    'Compilation Failure\n' +
+    "\texpressionModal.html:5,14 : LWC1034: Ambiguous attribute value class=\"{color === 'blue' ? 'swatch swatch_blue' : 'swatch swatch_orange'}\". " +
+    "If you want to make it a valid identifier you should remove the surrounding quotes class={color === 'blue' ? 'swatch swatch_blue' : 'swatch swatch_orange'}. " +
+    "If you want to make it a string you should escape it class=\"\\{color === 'blue' ? 'swatch swatch_blue' : 'swatch swatch_orange'}\".";

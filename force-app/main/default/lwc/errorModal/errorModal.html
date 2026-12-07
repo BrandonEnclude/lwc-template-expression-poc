@@ -1,0 +1,23 @@
+<template>
+    <lightning-modal-header label={label}></lightning-modal-header>
+    <lightning-modal-body>
+        <h3 class="slds-text-heading_small slds-m-bottom_x-small">Error returned to the component</h3>
+        <pre class="error">{errorMessage}</pre>
+
+        <p class="slds-m-vertical_medium">
+            This message is generic. The real cause is in the server's response for the component's
+            definition: open the browser's DevTools, go to the Network tab, click the button again, and
+            search the responses for <code>componentDefLoaderError</code>.
+        </p>
+
+        <template lwc:if={compileError}>
+            <h3 class="slds-text-heading_small slds-m-bottom_x-small">
+                Compile error from that response, captured in the installed org (hard-coded copy)
+            </h3>
+            <pre class="error">{compileError}</pre>
+        </template>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button label="Close" onclick={handleClose}></lightning-button>
+    </lightning-modal-footer>
+</template>

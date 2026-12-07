@@ -1,0 +1,12 @@
+.error {
+    padding: 0.75rem;
+    color: #ba0517;
+    background-color: #fef1ee;
+    border: 1px solid #ba0517;
+    border-radius: 0.25rem;
+    font-family: Consolas, Monaco, 'Courier New', monospace;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-word;
+}

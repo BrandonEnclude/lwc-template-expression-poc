@@ -19,6 +19,10 @@
                 <!-- Left: classic getter -->
                 <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
                     <div class="slds-box slds-theme_default">
+                        <div class="slds-notify slds-notify_alert slds-theme_success slds-m-bottom_small" role="status">
+                            <lightning-icon icon-name="utility:success" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon>
+                            <h2>Works: getter returning a boolean</h2>
+                        </div>
                         <h2 class="slds-text-heading_small slds-m-bottom_x-small">Getter (baseline)</h2>
                         <p class="slds-text-body_small slds-m-bottom_small">
                             The modal's JavaScript defines <code>get isBlue()</code>, which returns a boolean.
@@ -39,12 +43,17 @@
                 <!-- Right: complex template expression -->
                 <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
                     <div class="slds-box slds-theme_default">
+                        <div class="slds-notify slds-notify_alert slds-theme_error slds-m-bottom_small" role="alert">
+                            <lightning-icon icon-name="utility:error" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon>
+                            <h2>Bug: complex expression crashes in the namespaced managed package</h2>
+                        </div>
                         <h2 class="slds-text-heading_small slds-m-bottom_x-small">Complex expression (ternary)</h2>
                         <p class="slds-text-body_small slds-m-bottom_small">
                             The modal has no getter. Its template computes the CSS class (and the label text)
                             inline with a ternary on <code>color</code>, a complex template expression.
-                            Expected result: works in a scratch org, but throws at runtime once the
-                            component is released in the namespaced (<code>enclib</code>) managed package.
+                            Expected result: works in a scratch org, but fails when the button is clicked once
+                            released in the namespaced managed package. The raw error
+                            appears below the two columns.
                         </p>
                         <lightning-button
                             label="Open expression modal"
@@ -55,10 +64,6 @@
                     </div>
                 </div>
             </div>
-
-            <p lwc:if={errorMessage} class="slds-text-color_error slds-m-top_medium">
-                {errorMessage}
-            </p>
         </div>
     </lightning-card>
 </template>
