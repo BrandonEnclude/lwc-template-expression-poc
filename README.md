@@ -1,12 +1,41 @@
 # lwc-template-expression-poc
 
-Add a brief description of this project here, in Markdown format.
-It will be shown on the main page of the project's GitHub repository.
+Minimal reproduction of a suspected bug: **LWC complex template expressions work in an unpackaged scratch org but fail at runtime when the component ships in a namespaced managed package.**
 
-## Development
+The project's namespace is `enclib` (see `sfdx-project.json`), API version 68.0.
 
-To work on this project in a scratch org:
+## What's in the repo
 
-1. [Set up CumulusCI](https://cumulusci.readthedocs.io/en/latest/tutorial.html)
-2. Run `cci flow run dev_org --org dev` to deploy this project.
-3. Run `cci org browser dev` to open the org in your browser.
+| Component | Purpose |
+| --- | --- |
+| `expressionPocLauncher` | Parent component, exposed as the **Template Expression PoC** tab. Has a blue/orange toggle and two buttons, each with a short explanation and the relevant source. Uses plain property bindings only. |
+| `getterModal` | Baseline. A `LightningModal` whose `isBlue` getter returns a boolean; the template uses `lwc:if={isBlue}` / `lwc:else` to pick the background. |
+| `expressionModal` | Test case. The same modal with no getter: the template picks the class with a ternary, `class="{color === 'blue' ? 'swatch swatch_blue' : 'swatch swatch_orange'}"`, plus a ternary in a text node. |
+
+The two modals are the same in every other respect (same `@api color` input, same CSS), so any difference in behavior comes from the complex expression.
+
+If opening a modal throws, the launcher shows the error in red on the page and logs it to the browser console.
+
+## Steps to reproduce
+
+### 1. Unpackaged scratch org (expected: both work)
+
+1. [Set up CumulusCI](https://cumulusci.readthedocs.io/en/latest/tutorial.html).
+2. Run `cci flow run dev_org --org dev` to deploy the source.
+3. Run `cci org browser dev`, then open the **Template Expression PoC** tab.
+4. Choose a color and open each modal. Both modals show the chosen background color.
+
+### 2. Released managed package (expected: expression modal fails)
+
+1. Upload a managed package version from the packaging org, for example `cci flow run release_beta --org packaging`.
+2. Install it in a fresh org, for example `cci flow run install_beta --org beta`.
+3. Run `cci org browser beta`, then open the **Template Expression PoC** tab.
+4. Choose a color and open each modal.
+   - **Getter modal:** works, same as in the scratch org.
+   - **Expression modal:** fails at runtime.
+
+## Notes
+
+- Per the LWC docs, attribute expressions that contain spaces or operators must be quoted (`attr="{...}"`), which is why `expressionModal.html` uses the quoted form.
+- The VS Code LWC extension reports `LWC1034: Ambiguous attribute value` on that quoted attribute. Its local compiler doesn't seem to support complex expressions, so this error doesn't indicate a problem with the component.
+- The code shown under each button is stored as strings in `expressionPocLauncher.js` rather than written in the markup, so the launcher contains no complex expressions of its own.
