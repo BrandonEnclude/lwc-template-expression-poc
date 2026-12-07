@@ -1,0 +1,62 @@
+<template>
+    <lightning-card title="LWC Template Expression PoC" icon-name="standard:bot">
+        <div class="slds-p-horizontal_medium">
+            <p class="slds-m-bottom_medium">
+                Pick a color, then open each modal. Both modals should show the same background color.
+                The only difference is how the template decides which color to show.
+            </p>
+
+            <lightning-radio-group
+                name="color"
+                label="Modal background color"
+                options={colorOptions}
+                value={color}
+                type="button"
+                onchange={handleColorChange}
+            ></lightning-radio-group>
+
+            <div class="slds-grid slds-gutters slds-wrap slds-m-top_large">
+                <!-- Left: classic getter -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <div class="slds-box slds-theme_default">
+                        <h2 class="slds-text-heading_small slds-m-bottom_x-small">Getter (baseline)</h2>
+                        <p class="slds-text-body_small slds-m-bottom_small">
+                            The modal's JavaScript defines <code>get isBlue()</code>, which returns a boolean.
+                            The template only references that property, using
+                            <code>lwc:if</code> bound to <code>isBlue</code>.
+                            This is plain property binding, so it should work in a scratch org and in a
+                            released managed package.
+                        </p>
+                        <lightning-button
+                            label="Open getter modal"
+                            variant="neutral"
+                            onclick={openGetterModal}
+                        ></lightning-button>
+                    </div>
+                </div>
+
+                <!-- Right: complex template expression -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <div class="slds-box slds-theme_default">
+                        <h2 class="slds-text-heading_small slds-m-bottom_x-small">Complex expression (ternary)</h2>
+                        <p class="slds-text-body_small slds-m-bottom_small">
+                            The modal has no getter. Its template computes the CSS class (and the label text)
+                            inline with a ternary on <code>color</code>, a complex template expression.
+                            Expected result: works in a scratch org, but throws at runtime once the
+                            component is released in the namespaced (<code>enclib</code>) managed package.
+                        </p>
+                        <lightning-button
+                            label="Open expression modal"
+                            variant="brand"
+                            onclick={openExpressionModal}
+                        ></lightning-button>
+                    </div>
+                </div>
+            </div>
+
+            <p lwc:if={errorMessage} class="slds-text-color_error slds-m-top_medium">
+                {errorMessage}
+            </p>
+        </div>
+    </lightning-card>
+</template>

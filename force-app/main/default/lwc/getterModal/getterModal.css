@@ -1,0 +1,16 @@
+.swatch {
+    min-height: 12rem;
+    padding: 1.5rem;
+    border-radius: 0.25rem;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.swatch_blue {
+    background-color: #0176d3;
+}
+
+.swatch_orange {
+    background-color: #dd7a01;
+}

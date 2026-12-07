@@ -1,0 +1,12 @@
+<template>
+    <lightning-modal-header label="Complex expression (ternary)"></lightning-modal-header>
+    <lightning-modal-body>
+        <!-- Complex template expression: no getter, the ternary runs in the template -->
+        <div class="{color === 'blue' ? 'swatch swatch_blue' : 'swatch swatch_orange'}">
+            <p>{color === 'blue' ? 'Blue' : 'Orange'}, chosen by a ternary in the template.</p>
+        </div>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button label="Close" onclick={handleClose}></lightning-button>
+    </lightning-modal-footer>
+</template>

@@ -1,0 +1,19 @@
+<template>
+    <lightning-modal-header label="Getter (baseline)"></lightning-modal-header>
+    <lightning-modal-body>
+        <!-- Plain property binding: isBlue is a getter in getterModal.js -->
+        <template lwc:if={isBlue}>
+            <div class="swatch swatch_blue">
+                <p>Blue, chosen by the <code>isBlue</code> getter.</p>
+            </div>
+        </template>
+        <template lwc:else>
+            <div class="swatch swatch_orange">
+                <p>Orange, chosen by the <code>isBlue</code> getter.</p>
+            </div>
+        </template>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button label="Close" onclick={handleClose}></lightning-button>
+    </lightning-modal-footer>
+</template>
